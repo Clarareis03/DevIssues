@@ -1,0 +1,51 @@
+{
+  "video_id": "video_01",
+  "duracao_segundos": 33.567,
+  "segmentos": [
+    {
+      "inicio": 0.0,
+      "fim": 4.1,
+      "texto": "Signs in and greets the user. This test fails at step 6."
+    },
+    {
+      "inicio": 6.1,
+      "fim": 7.1,
+      "texto": "Open the page."
+    },
+    {
+      "inicio": 8.3,
+      "fim": 9.8,
+      "texto": "Type into the email field."
+    },
+    {
+      "inicio": 11.7,
+      "fim": 13.3,
+      "texto": "Type into the password field."
+    },
+    {
+      "inicio": 15.3,
+      "fim": 17.5,
+      "texto": "Type into the API token field."
+    },
+    {
+      "inicio": 19.0,
+      "fim": 20.3,
+      "texto": "Click the sign and button."
+    },
+    {
+      "inicio": 22.8,
+      "fim": 27.7,
+      "texto": "Step 6 fails. It expected welcome Ada, but got welcome back Ada."
+    },
+    {
+      "inicio": 28.0,
+      "fim": 29.6,
+      "texto": "The console logged in error."
+    },
+    {
+      "inicio": 30.0,
+      "fim": 33.0,
+      "texto": "Run the command on screen to see it fail."
+    }
+  ]
+}
