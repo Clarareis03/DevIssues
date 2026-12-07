@@ -1,0 +1,21 @@
+{
+  "video_id": "video_01",
+  "duracao_segundos": 60,
+  "frames": [
+    {
+      "tempo": 12,
+      "imagem": "resultados/frames/video_01_frame_001.png",
+      "texto_ocr": "Erro ao salvar"
+    },
+    {
+      "tempo": 32,
+      "imagem": "resultados/frames/video_01_frame_002.png",
+      "texto_ocr": ""
+    },
+    {
+      "tempo": 51,
+      "imagem": "resultados/frames/video_01_frame_003.png",
+      "texto_ocr": "Menu principal"
+    }
+  ]
+}
