@@ -1,0 +1,16 @@
+{
+  "video_id": "video_01",
+  "duracao_segundos": 60,
+  "segmentos": [
+    {
+      "inicio": 10.5,
+      "fim": 14.2,
+      "texto": "Quando clico em salvar aparece um erro."
+    },
+    {
+      "inicio": 30,
+      "fim": 34,
+      "texto": "Tentei novamente e a tela continua travada."
+    }
+  ]
+}
