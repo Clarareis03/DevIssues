@@ -135,7 +135,7 @@ with st.sidebar:
     st.markdown("<div style='font-family:Space Grotesk;font-weight:700;font-size:1.55rem;padding:18px 0 5px'>✦ DevIssues</div>", unsafe_allow_html=True)
     st.caption("INTELLIGENCE STUDIO")
     st.write("")
-    pagina = st.radio("EXPLORAR", ["Visão geral", "spaCy avançado", "Embeddings", "Transformers"], label_visibility="visible")
+    pagina = st.radio("EXPLORAR", ["Visão geral", "spaCy avançado", "Embeddings", "Transformers", "Análise multimodal"], label_visibility="visible")
     st.divider()
     st.markdown('<div class="eyebrow">DATASET</div>', unsafe_allow_html=True)
     st.markdown(f"<div style='font-family:Space Grotesk;font-size:2rem;font-weight:700'>{len(principal) if principal is not None else '—'}</div><div style='color:#9EA8C3;font-size:.82rem'>issues analisadas</div>", unsafe_allow_html=True)
@@ -147,6 +147,7 @@ subtitulos = {
     "spaCy avançado": ("Além das palavras.", "Entidades, tecnologias e precisão linguística em cada issue."),
     "Embeddings": ("Textos que se conectam.", "Representações vetoriais, clusters e descoberta semântica."),
     "Transformers": ("O contexto muda tudo.", "Sentimentos e classificação zero-shot em uma nova perspectiva."),
+    "Análise multimodal": ("Quando o áudio encontra a imagem.", "Evidências temporais, transcrição e OCR em uma experiência integrada."),
 }
 frase, apoio = subtitulos[pagina]
 st.markdown(f'<div class="hero"><div class="eyebrow">DEVISSUES / {html.escape(pagina.upper())}</div><h1>{html.escape(frase)}</h1><p>{html.escape(apoio)}</p></div>', unsafe_allow_html=True)
@@ -334,5 +335,9 @@ elif pagina == "Transformers":
         titulo_secao("Validação humana")
         mostrar_tabela(avaliacao, list(avaliacao.columns), "Métricas da avaliação")
     mostrar_tabela(transformers, ["repositorio","numero","titulo","sentimento_transformer","confianca_sentimento","zs_bug_flag","zs_divida_tecnica_flag","zs_feature_request_flag"], "Explorar classificações")
+
+elif pagina == "Análise multimodal":
+    from src.interface_multimodal import mostrar_pagina_multimodal
+    mostrar_pagina_multimodal(mini=mini, titulo_secao=titulo_secao, plot_estilo=plot_estilo)
 
 st.markdown('<div class="footer">DEVISSUES &nbsp; · &nbsp; OPEN SOURCE INTELLIGENCE &nbsp; · &nbsp; NLP & AI</div>', unsafe_allow_html=True)
