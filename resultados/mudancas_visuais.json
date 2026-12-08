@@ -1,0 +1,101 @@
+{
+    "video_id": "video_01",
+    "mudancas": [
+        {
+            "tempo_anterior": 0.0,
+            "tempo_atual": 2.0,
+            "diferenca_media": 1.87,
+            "classificacao": "baixa"
+        },
+        {
+            "tempo_anterior": 2.0,
+            "tempo_atual": 4.0,
+            "diferenca_media": 2.12,
+            "classificacao": "baixa"
+        },
+        {
+            "tempo_anterior": 4.0,
+            "tempo_atual": 6.0,
+            "diferenca_media": 5.0,
+            "classificacao": "baixa"
+        },
+        {
+            "tempo_anterior": 6.0,
+            "tempo_atual": 8.0,
+            "diferenca_media": 76.62,
+            "classificacao": "alta"
+        },
+        {
+            "tempo_anterior": 8.0,
+            "tempo_atual": 10.0,
+            "diferenca_media": 12.97,
+            "classificacao": "moderada"
+        },
+        {
+            "tempo_anterior": 10.0,
+            "tempo_atual": 12.0,
+            "diferenca_media": 15.22,
+            "classificacao": "moderada"
+        },
+        {
+            "tempo_anterior": 12.0,
+            "tempo_atual": 14.0,
+            "diferenca_media": 8.76,
+            "classificacao": "baixa"
+        },
+        {
+            "tempo_anterior": 14.0,
+            "tempo_atual": 16.0,
+            "diferenca_media": 14.61,
+            "classificacao": "moderada"
+        },
+        {
+            "tempo_anterior": 16.0,
+            "tempo_atual": 18.0,
+            "diferenca_media": 6.56,
+            "classificacao": "baixa"
+        },
+        {
+            "tempo_anterior": 18.0,
+            "tempo_atual": 20.0,
+            "diferenca_media": 13.41,
+            "classificacao": "moderada"
+        },
+        {
+            "tempo_anterior": 20.0,
+            "tempo_atual": 22.0,
+            "diferenca_media": 6.97,
+            "classificacao": "baixa"
+        },
+        {
+            "tempo_anterior": 22.0,
+            "tempo_atual": 24.0,
+            "diferenca_media": 52.21,
+            "classificacao": "alta"
+        },
+        {
+            "tempo_anterior": 24.0,
+            "tempo_atual": 26.0,
+            "diferenca_media": 3.76,
+            "classificacao": "baixa"
+        },
+        {
+            "tempo_anterior": 26.0,
+            "tempo_atual": 28.0,
+            "diferenca_media": 3.21,
+            "classificacao": "baixa"
+        },
+        {
+            "tempo_anterior": 28.0,
+            "tempo_atual": 30.0,
+            "diferenca_media": 3.59,
+            "classificacao": "baixa"
+        },
+        {
+            "tempo_anterior": 30.0,
+            "tempo_atual": 32.0,
+            "diferenca_media": 47.7,
+            "classificacao": "alta"
+        }
+    ]
+}

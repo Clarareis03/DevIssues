@@ -1,0 +1,91 @@
+{
+    "video_id": "video_01",
+    "duracao_segundos": 33.567,
+    "frames": [
+        {
+            "tempo": 0.0,
+            "imagem": "resultados/frames/video_01_frame_001.png",
+            "texto_ocr": "FAILED\nsigns in and greets the user\nlogin.spec.js:6"
+        },
+        {
+            "tempo": 2.0,
+            "imagem": "resultados/frames/video_01_frame_002.png",
+            "texto_ocr": "FAILED\nsigns in and greets the user\nlogin.spec.js:6"
+        },
+        {
+            "tempo": 4.0,
+            "imagem": "resultados/frames/video_01_frame_003.png",
+            "texto_ocr": "FAILED\nsigns in and greets the user\nlogin.spec.js:6"
+        },
+        {
+            "tempo": 6.0,
+            "imagem": "resultados/frames/video_01_frame_004.png",
+            "texto_ocr": "FAILED\nsigns in and greets the user\nlogin.spec.js:6"
+        },
+        {
+            "tempo": 8.0,
+            "imagem": "resultados/frames/video_01_frame_005.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 1/66\napp/index.html\nSign in to Acme\nEmail\nPassword\nGOTO\nAPI token .\nOpen app/index.html"
+        },
+        {
+            "tempo": 10.0,
+            "imagem": "resultados/frames/video_01_frame_006.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 2/6 ee\napp/index.html\nSign in to Acme\nEmail\n———Q +08 FILL\nPassword .\nRypedt aherattersinit\naaelen the 'Email' field\ngetByLabel('Email' )"
+        },
+        {
+            "tempo": 12.0,
+            "imagem": "resultados/frames/video_01_frame_007.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 3/6 @\napp/index.html\nSign in to Acme\nEmail\nPassword FILL\nType 16 characters into\npie the 'Password' field\ngetByLabel('Password' )"
+        },
+        {
+            "tempo": 14.0,
+            "imagem": "resultados/frames/video_01_frame_008.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 3/6 @\napp/index. html\nSign in to Acme\nEmail\nPassword FIEL\n:\nType 16 characters into\nBPlroken the 'Password' field\ngetByLabel('Password')"
+        },
+        {
+            "tempo": 16.0,
+            "imagem": "resultados/frames/video_01_frame_009.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 4/6 e\napp/index. html\n\nSign in to Acme\n\nEmail\n\nPassword\nRIC\n\nApi iaken Type 17 characters into\n\nCT the ‘API token’ field\nlogin.spec.js:10 - 9 ms"
+        },
+        {
+            "tempo": 18.0,
+            "imagem": "resultados/frames/video_01_frame_010.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 4/6 @\napp/index.html\nSign in to Acme\nEmail\nPassword FILL\nAPE Type 17 characters into\nA the API token’ field\nlogin.spec.js:10 - 9 ms"
+        },
+        {
+            "tempo": 20.0,
+            "imagem": "resultados/frames/video_01_frame_011.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 5/6 @\napp/index.html\n‘ S ACNE\nEmail\nPassword\npa Click the 'Sign in' button\ngetByRole('button', { name: 'Sign\nlogin.spec.js:11 - 44 ms"
+        },
+        {
+            "tempo": 22.0,
+            "imagem": "resultados/frames/video_01_frame_012.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 5/6 e\napp/index.html\n: 0 ACME\nEmail\nPassword\nAPI tok: 4 4 i\ntoken Click the 'Sign in' button\ngetByRole('button', { name: 'Sign\nlogin.spec.js:11 - 44 ms"
+        },
+        {
+            "tempo": 24.0,
+            "imagem": "resultados/frames/video_01_frame_013.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 6 / 6 eeecece\nFAILED - STEP 6 - LOGIN.SPEC.JS:12\nWelcome back, Ada .\nete feonanion Expect the level-1 heading to have text\n“Welcome, Ada!”\n12 await expect(page.getByRole('heading', { level:\n1 })).toHaveText('Welcome, Ada!', { timeout: 1500\ny);"
+        },
+        {
+            "tempo": 26.0,
+            "imagem": "resultados/frames/video_01_frame_014.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 6 / 6 eececce\nFAICED SS STEPSGe- LOGIN. SPEC.JS:12\nWelcome back, Ada 7\nsae Bonnet Expect the level-1 heading to have text\n“Welcome, Ada!”\n12 await expect(page.getByRole('heading', { level:\n1 })).toHaveText('Welcome, Ada!', { timeout: 1500\ny;\nEXPECTED RECEIVED\n\"Welcome, Ada!\" \"Welcome back,\nAda\""
+        },
+        {
+            "tempo": 28.0,
+            "imagem": "resultados/frames/video_01_frame_015.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 6 / 6 eeecee\nFATEEDS- STEP 6.- LOGIN. SPEC. JS: 12\nWelcome back, Ada \"\nTashan Expect the level-1 heading to have text\n“Welcome, Ada!”\n12 await expect(page.getByRole('heading', { level:\n1 })).toHaveText('Welcome, Ada!', { timeout: 1500\naS\nEXPECTED RECEIVED\n\"Welcome, Ada!\" \"Welcome back,\nAda\"\nError expect(locator).toHaveText(expected) failed -\nTimeout: 150@ms\nCONSOLE ERROR\nFailed to load avatar for Ada: 404"
+        },
+        {
+            "tempo": 30.0,
+            "imagem": "resultados/frames/video_01_frame_016.png",
+            "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 6 / 6 eeeece\nFAILED - STEP 6 - LOGIN.SPEC.JS:12\nWelcome back, Ada ri\nwae Finnie Expect the level-1 heading to have text\n“Welcome, Ada!”\n12 await expect(page.getByRole('heading', { level:\n1 })).toHaveText('Welcome, Ada!', { timeout: 1500\n+);\nEXPECTED RECEIVED\n\"Welcome, Ada!\" \"Welcome back,\nAda\"\nError expect(locator).toHaveText(expected) failed -\nTimeout: 150Qms\nCONSOLE ERROR\nFailed to load avatar for Ada: 404"
+        },
+        {
+            "tempo": 32.0,
+            "imagem": "resultados/frames/video_01_frame_017.png",
+            "texto_ocr": "RE-RUN\n$ npx playwright test login.spec.js:6\nTrace: npx playwright show-trace trace.zip\nsigns in and greets the user - login.spec.js:6"
+        }
+    ]
+}
