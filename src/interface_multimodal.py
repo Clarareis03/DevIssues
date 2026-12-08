@@ -17,7 +17,6 @@ from src.relatorio_evidencias import resumir_linha
 
 
 ROOT = Path(__file__).resolve().parent.parent
-EXEMPLOS = ROOT / "exemplos" / "etapa3"
 RESULTADOS = ROOT / "resultados"
 
 
@@ -65,26 +64,23 @@ def _mostrar_frame(frame: dict, indice: int) -> None:
 
 def mostrar_pagina_multimodal(mini=None, titulo_secao=None, plot_estilo=None) -> None:
     """Renderiza página isolada para ser chamada pelo app.py."""
-    st.markdown("### Evidências que conectam fala e imagem.")
-    st.caption("DevIssues 3.0 · Sincronização temporal de segmentos de áudio e frames extraídos do vídeo.")
-    st.info("Esta seção reúne indícios para revisão humana; os registros não representam bugs automaticamente confirmados.")
-
+    st.markdown("### Laboratório de evidências")
+    st.caption("Relacione falas, frames e texto reconhecido em gravações de testes de software.")
+    st.markdown(
+        '<div class="multimodal-tip"><span>●</span> RESULTADOS REAIS '
+        '<small>Os registros são evidências para revisão humana, não bugs automaticamente confirmados.</small></div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown("#### Fonte dos dados")
     modo = st.radio(
-        "Fonte das evidências",
-        ["Exemplo simulado", "Arquivos reais do projeto", "Enviar dois JSONs"],
+        "Selecionar fonte",
+        ["Arquivos reais do projeto", "Importar outros JSONs"],
         horizontal=True,
-        help="O exemplo simulado é apenas para testar a integração antes da entrega dos módulos de áudio e vídeo.",
+        label_visibility="collapsed",
+        key="multimodal_fonte",
     )
     audio = video = None
-    if modo == "Exemplo simulado":
-        st.warning("MODO DEMONSTRAÇÃO — Todos os eventos abaixo são fictícios. Nenhum vídeo real foi processado.")
-        caminhos = (EXEMPLOS / "transcricao_audio.json", EXEMPLOS / "evidencias_video.json")
-        if all(c.exists() for c in caminhos):
-            audio, video = (carregar_json(c) for c in caminhos)
-        else:
-            st.error("JSONs de demonstração não encontrados em exemplos/etapa3/.")
-            return
-    elif modo == "Arquivos reais do projeto":
+    if modo == "Arquivos reais do projeto":
         caminhos = (RESULTADOS / "transcricao_audio.json", RESULTADOS / "evidencias_video.json")
         if not all(c.exists() for c in caminhos):
             st.warning("Os dois JSONs reais ainda não estão disponíveis em resultados/. Aguardando módulos de áudio e vídeo.")
@@ -105,7 +101,12 @@ def mostrar_pagina_multimodal(mini=None, titulo_secao=None, plot_estilo=None) ->
             st.error(f"Não foi possível abrir os JSONs: {erro}")
             return
 
-    tolerancia = st.slider("Tolerância para associar frame a uma fala (segundos)", 0.0, 5.0, 2.0, 0.5)
+    with st.expander("⚙️ Configurações avançadas da sincronização"):
+        tolerancia = st.slider(
+            "Tolerância para associar frame a uma fala (segundos)",
+            0.0, 5.0, 2.0, 0.5,
+            help="Ajuste somente se quiser testar outra proximidade temporal.",
+        )
     try:
         dados = integrar(audio, video, tolerancia_segundos=tolerancia)
     except (ValueError, TypeError, KeyError) as erro:
