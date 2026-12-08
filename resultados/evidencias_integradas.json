@@ -1,0 +1,255 @@
+{
+  "video_id": "video_01",
+  "duracao_segundos": 33.567,
+  "tolerancia_segundos": 2,
+  "total_segmentos_audio": 9,
+  "total_frames_video": 17,
+  "total_evidencias": 13,
+  "evidencias": [
+    {
+      "id_evidencia": "video_01_fala_001",
+      "video_id": "video_01",
+      "origem": "audio_e_video",
+      "inicio": 0,
+      "fim": 4.1,
+      "transcricao": "Signs in and greets the user. This test fails at step 6.",
+      "frames": [
+        {
+          "tempo": 0,
+          "imagem": "resultados/frames/video_01_frame_001.png",
+          "texto_ocr": "FAILED\nsigns in and greets the user\nlogin.spec.js:6",
+          "distancia_segundos": 0
+        },
+        {
+          "tempo": 2,
+          "imagem": "resultados/frames/video_01_frame_002.png",
+          "texto_ocr": "FAILED\nsigns in and greets the user\nlogin.spec.js:6",
+          "distancia_segundos": 0
+        },
+        {
+          "tempo": 4,
+          "imagem": "resultados/frames/video_01_frame_003.png",
+          "texto_ocr": "FAILED\nsigns in and greets the user\nlogin.spec.js:6",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_fala_002",
+      "video_id": "video_01",
+      "origem": "audio_e_video",
+      "inicio": 6.1,
+      "fim": 7.1,
+      "transcricao": "Open the page.",
+      "frames": [
+        {
+          "tempo": 6,
+          "imagem": "resultados/frames/video_01_frame_004.png",
+          "texto_ocr": "FAILED\nsigns in and greets the user\nlogin.spec.js:6",
+          "distancia_segundos": 0.1
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_frame_005",
+      "video_id": "video_01",
+      "origem": "somente_video",
+      "inicio": 8,
+      "fim": 8,
+      "transcricao": "",
+      "frames": [
+        {
+          "tempo": 8,
+          "imagem": "resultados/frames/video_01_frame_005.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 1/66\napp/index.html\nSign in to Acme\nEmail\nPassword\nGOTO\nAPI token .\nOpen app/index.html",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_fala_003",
+      "video_id": "video_01",
+      "origem": "audio_e_video",
+      "inicio": 8.3,
+      "fim": 9.8,
+      "transcricao": "Type into the email field.",
+      "frames": [
+        {
+          "tempo": 10,
+          "imagem": "resultados/frames/video_01_frame_006.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 2/6 ee\napp/index.html\nSign in to Acme\nEmail\n———Q +08 FILL\nPassword .\nRypedt aherattersinit\naaelen the 'Email' field\ngetByLabel('Email' )",
+          "distancia_segundos": 0.2
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_fala_004",
+      "video_id": "video_01",
+      "origem": "audio_e_video",
+      "inicio": 11.7,
+      "fim": 13.3,
+      "transcricao": "Type into the password field.",
+      "frames": [
+        {
+          "tempo": 12,
+          "imagem": "resultados/frames/video_01_frame_007.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 3/6 @\napp/index.html\nSign in to Acme\nEmail\nPassword FILL\nType 16 characters into\npie the 'Password' field\ngetByLabel('Password' )",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_frame_008",
+      "video_id": "video_01",
+      "origem": "somente_video",
+      "inicio": 14,
+      "fim": 14,
+      "transcricao": "",
+      "frames": [
+        {
+          "tempo": 14,
+          "imagem": "resultados/frames/video_01_frame_008.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 3/6 @\napp/index. html\nSign in to Acme\nEmail\nPassword FIEL\n:\nType 16 characters into\nBPlroken the 'Password' field\ngetByLabel('Password')",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_fala_005",
+      "video_id": "video_01",
+      "origem": "audio_e_video",
+      "inicio": 15.3,
+      "fim": 17.5,
+      "transcricao": "Type into the API token field.",
+      "frames": [
+        {
+          "tempo": 16,
+          "imagem": "resultados/frames/video_01_frame_009.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 4/6 e\napp/index. html\n\nSign in to Acme\n\nEmail\n\nPassword\nRIC\n\nApi iaken Type 17 characters into\n\nCT the ‘API token’ field\nlogin.spec.js:10 - 9 ms",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_frame_010",
+      "video_id": "video_01",
+      "origem": "somente_video",
+      "inicio": 18,
+      "fim": 18,
+      "transcricao": "",
+      "frames": [
+        {
+          "tempo": 18,
+          "imagem": "resultados/frames/video_01_frame_010.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 4/6 @\napp/index.html\nSign in to Acme\nEmail\nPassword FILL\nAPE Type 17 characters into\nA the API token’ field\nlogin.spec.js:10 - 9 ms",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_fala_006",
+      "video_id": "video_01",
+      "origem": "audio_e_video",
+      "inicio": 19,
+      "fim": 20.3,
+      "transcricao": "Click the sign and button.",
+      "frames": [
+        {
+          "tempo": 20,
+          "imagem": "resultados/frames/video_01_frame_011.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 5/6 @\napp/index.html\n‘ S ACNE\nEmail\nPassword\npa Click the 'Sign in' button\ngetByRole('button', { name: 'Sign\nlogin.spec.js:11 - 44 ms",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_frame_012",
+      "video_id": "video_01",
+      "origem": "somente_video",
+      "inicio": 22,
+      "fim": 22,
+      "transcricao": "",
+      "frames": [
+        {
+          "tempo": 22,
+          "imagem": "resultados/frames/video_01_frame_012.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 5/6 e\napp/index.html\n: 0 ACME\nEmail\nPassword\nAPI tok: 4 4 i\ntoken Click the 'Sign in' button\ngetByRole('button', { name: 'Sign\nlogin.spec.js:11 - 44 ms",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_fala_007",
+      "video_id": "video_01",
+      "origem": "audio_e_video",
+      "inicio": 22.8,
+      "fim": 27.7,
+      "transcricao": "Step 6 fails. It expected welcome Ada, but got welcome back Ada.",
+      "frames": [
+        {
+          "tempo": 24,
+          "imagem": "resultados/frames/video_01_frame_013.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 6 / 6 eeecece\nFAILED - STEP 6 - LOGIN.SPEC.JS:12\nWelcome back, Ada .\nete feonanion Expect the level-1 heading to have text\n“Welcome, Ada!”\n12 await expect(page.getByRole('heading', { level:\n1 })).toHaveText('Welcome, Ada!', { timeout: 1500\ny);",
+          "distancia_segundos": 0
+        },
+        {
+          "tempo": 26,
+          "imagem": "resultados/frames/video_01_frame_014.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 6 / 6 eececce\nFAICED SS STEPSGe- LOGIN. SPEC.JS:12\nWelcome back, Ada 7\nsae Bonnet Expect the level-1 heading to have text\n“Welcome, Ada!”\n12 await expect(page.getByRole('heading', { level:\n1 })).toHaveText('Welcome, Ada!', { timeout: 1500\ny;\nEXPECTED RECEIVED\n\"Welcome, Ada!\" \"Welcome back,\nAda\"",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_fala_008",
+      "video_id": "video_01",
+      "origem": "audio_e_video",
+      "inicio": 28,
+      "fim": 29.6,
+      "transcricao": "The console logged in error.",
+      "frames": [
+        {
+          "tempo": 28,
+          "imagem": "resultados/frames/video_01_frame_015.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 6 / 6 eeecee\nFATEEDS- STEP 6.- LOGIN. SPEC. JS: 12\nWelcome back, Ada \"\nTashan Expect the level-1 heading to have text\n“Welcome, Ada!”\n12 await expect(page.getByRole('heading', { level:\n1 })).toHaveText('Welcome, Ada!', { timeout: 1500\naS\nEXPECTED RECEIVED\n\"Welcome, Ada!\" \"Welcome back,\nAda\"\nError expect(locator).toHaveText(expected) failed -\nTimeout: 150@ms\nCONSOLE ERROR\nFailed to load avatar for Ada: 404",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    },
+    {
+      "id_evidencia": "video_01_fala_009",
+      "video_id": "video_01",
+      "origem": "audio_e_video",
+      "inicio": 30,
+      "fim": 33,
+      "transcricao": "Run the command on screen to see it fail.",
+      "frames": [
+        {
+          "tempo": 30,
+          "imagem": "resultados/frames/video_01_frame_016.png",
+          "texto_ocr": "REPRO - LOGIN.SPEC.JS:6 6 / 6 eeeece\nFAILED - STEP 6 - LOGIN.SPEC.JS:12\nWelcome back, Ada ri\nwae Finnie Expect the level-1 heading to have text\n“Welcome, Ada!”\n12 await expect(page.getByRole('heading', { level:\n1 })).toHaveText('Welcome, Ada!', { timeout: 1500\n+);\nEXPECTED RECEIVED\n\"Welcome, Ada!\" \"Welcome back,\nAda\"\nError expect(locator).toHaveText(expected) failed -\nTimeout: 150Qms\nCONSOLE ERROR\nFailed to load avatar for Ada: 404",
+          "distancia_segundos": 0
+        },
+        {
+          "tempo": 32,
+          "imagem": "resultados/frames/video_01_frame_017.png",
+          "texto_ocr": "RE-RUN\n$ npx playwright test login.spec.js:6\nTrace: npx playwright show-trace trace.zip\nsigns in and greets the user - login.spec.js:6",
+          "distancia_segundos": 0
+        }
+      ],
+      "classificacao": "evidencia_para_revisao"
+    }
+  ]
+}
