@@ -4,8 +4,8 @@ Separada do app principal para preservar as páginas de NLP já existentes.
 """
 from __future__ import annotations
 
-import io
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -52,7 +52,14 @@ def _mostrar_frame(frame: dict, indice: int) -> None:
             st.info("Imagem não disponível no repositório.")
     with direita:
         st.caption(f"FRAME {indice:02d} · {float(frame['tempo']):.2f} s")
-        st.write(f"**OCR:** {frame.get('texto_ocr', '') or 'Nenhum texto detectado'}")
+        ocr = frame.get("texto_ocr", "") or ""
+        if ocr.strip():
+            st.caption("TEXTO RECONHECIDO • OCR")
+            st.code(ocr, language=None, wrap_lines=True)
+            if re.search(r"\\b(FAILED|ERROR|EXCEPTION|TRACEBACK|TIMEOUT)\\b", ocr, flags=re.IGNORECASE):
+                st.caption("⚠️ Termo de falha no OCR — indício para revisão, não confirmação de defeito.")
+        else:
+            st.caption("Nenhum texto reconhecido pelo OCR.")
         st.caption(f"Arquivo: {frame.get('imagem', '—')}")
 
 
@@ -121,6 +128,22 @@ def mostrar_pagina_multimodal(mini=None, titulo_secao=None, plot_estilo=None) ->
             col.markdown(mini(numero, rotulo), unsafe_allow_html=True)
         else:
             col.metric(rotulo, numero)
+
+    if modo == "Arquivos reais do projeto":
+        mudancas_path = RESULTADOS / "mudancas_visuais.json"
+        if mudancas_path.is_file():
+            try:
+                mudancas = carregar_json(mudancas_path)
+                if mudancas.get("video_id") == dados["video_id"] and isinstance(mudancas.get("mudancas"), list):
+                    por_classe = pd.Series(
+                        [m.get("classificacao", "não informada") for m in mudancas["mudancas"]]
+                    ).value_counts()
+                    st.caption(
+                        "Mudanças visuais entre frames · " +
+                        "  |  ".join(f"{classe}: {n}" for classe, n in por_classe.items())
+                    )
+            except (OSError, ValueError, json.JSONDecodeError):
+                st.caption("Resumo das mudanças visuais indisponível.")
 
     st.write("")
     if titulo_secao:
