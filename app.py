@@ -59,6 +59,31 @@ h3{font-size:1.23rem!important;}
 .mini .name{font-size:.79rem;color:#A8ADC4;font-weight:600;}
 .footer{color:#69738E;font-size:.74rem;padding-top:22px;text-align:center;letter-spacing:.05em;}
 @media(max-width:850px){.block-container{padding:1.4rem 1rem 3rem}.hero{padding:24px 22px}}
+
+/* DevIssues Studio · navegação de aplicação */
+[data-testid="stSidebar"]{min-width:250px}
+[data-testid="stSidebar"] [role="radiogroup"]{gap:5px;display:flex;flex-direction:column}
+[data-testid="stSidebar"] [role="radiogroup"] label{
+padding:12px 13px!important;border:1px solid transparent;border-radius:12px!important;
+background:transparent;transition:background .18s,border-color .18s,box-shadow .18s}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover{background:rgba(143,101,255,.13)!important;border-color:rgba(180,150,255,.15)}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){
+background:linear-gradient(100deg,rgba(135,80,255,.25),rgba(116,82,223,.10))!important;
+border-color:rgba(182,141,255,.34);box-shadow:inset 3px 0 0 #A78BFA}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p{
+color:#F0E9FF!important;font-weight:700}
+[data-testid="stSidebar"] [role="radiogroup"] label [data-testid="stMarkdownContainer"] p{font-size:.9rem}
+.stButton>button,.stLinkButton>a{
+min-height:44px!important;border-radius:12px!important;
+font-weight:680!important;transition:transform .18s ease,border-color .18s,background .18s,box-shadow .18s;
+font-family:'DM Sans',sans-serif!important}
+.stButton>button:hover,.stLinkButton>a:hover{
+transform:translateY(-2px);border-color:rgba(190,157,255,.62)!important;
+box-shadow:0 8px 23px rgba(69,38,142,.18)}
+.stButton>button:focus-visible,.stLinkButton>a:focus-visible{outline:2px solid #C4AAFF;outline-offset:3px}
+[data-testid="stMainBlockContainer"]{animation:studioFade .28s ease both}
+@keyframes studioFade{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){[data-testid="stSidebar"]{min-width:unset}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -135,15 +160,16 @@ with st.sidebar:
     st.markdown("<div style='font-family:Space Grotesk;font-weight:700;font-size:1.55rem;padding:18px 0 5px'>✦ DevIssues</div>", unsafe_allow_html=True)
     st.caption("INTELLIGENCE STUDIO")
     st.write("")
-    pagina = st.radio("EXPLORAR", ["Visão geral", "spaCy avançado", "Embeddings", "Transformers", "Análise multimodal"], label_visibility="visible")
+    pagina = st.radio("EXPLORAR", ["Início", "Visão geral", "spaCy avançado", "Embeddings", "Transformers", "Análise multimodal"], label_visibility="visible", key="nav_page")
     st.divider()
     st.markdown('<div class="eyebrow">DATASET</div>', unsafe_allow_html=True)
     st.markdown(f"<div style='font-family:Space Grotesk;font-size:2rem;font-weight:700'>{len(principal) if principal is not None else '—'}</div><div style='color:#9EA8C3;font-size:.82rem'>issues analisadas</div>", unsafe_allow_html=True)
     st.write("")
-    etiqueta = "ETAPA 03 · MULTIMODAL" if pagina == "Análise multimodal" else "ETAPAS 01–02 · NLP"
+    etiqueta = "3 ETAPAS · UMA PLATAFORMA" if pagina == "Início" else ("ETAPA 03 · MULTIMODAL" if pagina == "Análise multimodal" else "ETAPAS 01–02 · NLP")
     st.markdown(f'<span class="tag">{etiqueta}</span>', unsafe_allow_html=True)
 
 subtitulos = {
+    "Início": ("", ""),
     "Visão geral": ("Inteligência em cada issue.", "Da linguagem natural aos padrões que revelam como projetos open source evoluem."),
     "spaCy avançado": ("Além das palavras.", "Entidades, tecnologias e precisão linguística em cada issue."),
     "Embeddings": ("Textos que se conectam.", "Representações vetoriais, clusters e descoberta semântica."),
@@ -151,9 +177,14 @@ subtitulos = {
     "Análise multimodal": ("Quando o áudio encontra a imagem.", "Evidências temporais, transcrição e OCR em uma experiência integrada."),
 }
 frase, apoio = subtitulos[pagina]
-st.markdown(f'<div class="hero"><div class="eyebrow">DEVISSUES / {html.escape(pagina.upper())}</div><h1>{html.escape(frase)}</h1><p>{html.escape(apoio)}</p></div>', unsafe_allow_html=True)
+if pagina != "Início":
+    st.markdown(f'<div class="hero"><div class="eyebrow">DEVISSUES / {html.escape(pagina.upper())}</div><h1>{html.escape(frase)}</h1><p>{html.escape(apoio)}</p></div>', unsafe_allow_html=True)
 
-if pagina == "Visão geral":
+if pagina == "Início":
+    from src.pagina_inicial import mostrar_inicio
+    mostrar_inicio(principal=principal, plot_estilo=plot_estilo)
+
+elif pagina == "Visão geral":
     if principal is None:
         st.error("A base principal não foi encontrada em resultados/relatorio_final.csv.")
         st.stop()
