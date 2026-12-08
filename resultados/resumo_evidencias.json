@@ -1,0 +1,9 @@
+{
+  "video_id": "video_01",
+  "duracao_segundos": 33.567,
+  "quantidade_evidencias": 13,
+  "quantidade_com_audio_e_video": 9,
+  "quantidade_somente_audio": 0,
+  "quantidade_somente_video": 4,
+  "nota_metodologica": "Os registros representam indícios para revisão humana, não bugs confirmados."
+}
