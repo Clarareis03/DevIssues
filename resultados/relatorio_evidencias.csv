@@ -1,0 +1,135 @@
+﻿id_evidencia,video_id,origem,inicio,fim,transcricao,qtd_frames,tem_ocr,textos_ocr,imagens,classificacao
+video_01_fala_001,video_01,audio_e_video,0,4.1,Signs in and greets the user. This test fails at step 6.,3,SIM,"FAILED
+signs in and greets the user
+login.spec.js:6 | FAILED
+signs in and greets the user
+login.spec.js:6 | FAILED
+signs in and greets the user
+login.spec.js:6",resultados/frames/video_01_frame_001.png | resultados/frames/video_01_frame_002.png | resultados/frames/video_01_frame_003.png,evidencia_para_revisao
+video_01_fala_002,video_01,audio_e_video,6.1,7.1,Open the page.,1,SIM,"FAILED
+signs in and greets the user
+login.spec.js:6",resultados/frames/video_01_frame_004.png,evidencia_para_revisao
+video_01_frame_005,video_01,somente_video,8,8,,1,SIM,"REPRO - LOGIN.SPEC.JS:6 1/66
+app/index.html
+Sign in to Acme
+Email
+Password
+GOTO
+API token .
+Open app/index.html",resultados/frames/video_01_frame_005.png,evidencia_para_revisao
+video_01_fala_003,video_01,audio_e_video,8.3,9.8,Type into the email field.,1,SIM,"REPRO - LOGIN.SPEC.JS:6 2/6 ee
+app/index.html
+Sign in to Acme
+Email
+———Q +08 FILL
+Password .
+Rypedt aherattersinit
+aaelen the 'Email' field
+getByLabel('Email' )",resultados/frames/video_01_frame_006.png,evidencia_para_revisao
+video_01_fala_004,video_01,audio_e_video,11.7,13.3,Type into the password field.,1,SIM,"REPRO - LOGIN.SPEC.JS:6 3/6 @
+app/index.html
+Sign in to Acme
+Email
+Password FILL
+Type 16 characters into
+pie the 'Password' field
+getByLabel('Password' )",resultados/frames/video_01_frame_007.png,evidencia_para_revisao
+video_01_frame_008,video_01,somente_video,14,14,,1,SIM,"REPRO - LOGIN.SPEC.JS:6 3/6 @
+app/index. html
+Sign in to Acme
+Email
+Password FIEL
+:
+Type 16 characters into
+BPlroken the 'Password' field
+getByLabel('Password')",resultados/frames/video_01_frame_008.png,evidencia_para_revisao
+video_01_fala_005,video_01,audio_e_video,15.3,17.5,Type into the API token field.,1,SIM,"REPRO - LOGIN.SPEC.JS:6 4/6 e
+app/index. html
+
+Sign in to Acme
+
+Email
+
+Password
+RIC
+
+Api iaken Type 17 characters into
+
+CT the ‘API token’ field
+login.spec.js:10 - 9 ms",resultados/frames/video_01_frame_009.png,evidencia_para_revisao
+video_01_frame_010,video_01,somente_video,18,18,,1,SIM,"REPRO - LOGIN.SPEC.JS:6 4/6 @
+app/index.html
+Sign in to Acme
+Email
+Password FILL
+APE Type 17 characters into
+A the API token’ field
+login.spec.js:10 - 9 ms",resultados/frames/video_01_frame_010.png,evidencia_para_revisao
+video_01_fala_006,video_01,audio_e_video,19,20.3,Click the sign and button.,1,SIM,"REPRO - LOGIN.SPEC.JS:6 5/6 @
+app/index.html
+‘ S ACNE
+Email
+Password
+pa Click the 'Sign in' button
+getByRole('button', { name: 'Sign
+login.spec.js:11 - 44 ms",resultados/frames/video_01_frame_011.png,evidencia_para_revisao
+video_01_frame_012,video_01,somente_video,22,22,,1,SIM,"REPRO - LOGIN.SPEC.JS:6 5/6 e
+app/index.html
+: 0 ACME
+Email
+Password
+API tok: 4 4 i
+token Click the 'Sign in' button
+getByRole('button', { name: 'Sign
+login.spec.js:11 - 44 ms",resultados/frames/video_01_frame_012.png,evidencia_para_revisao
+video_01_fala_007,video_01,audio_e_video,22.8,27.7,"Step 6 fails. It expected welcome Ada, but got welcome back Ada.",2,SIM,"REPRO - LOGIN.SPEC.JS:6 6 / 6 eeecece
+FAILED - STEP 6 - LOGIN.SPEC.JS:12
+Welcome back, Ada .
+ete feonanion Expect the level-1 heading to have text
+“Welcome, Ada!”
+12 await expect(page.getByRole('heading', { level:
+1 })).toHaveText('Welcome, Ada!', { timeout: 1500
+y); | REPRO - LOGIN.SPEC.JS:6 6 / 6 eececce
+FAICED SS STEPSGe- LOGIN. SPEC.JS:12
+Welcome back, Ada 7
+sae Bonnet Expect the level-1 heading to have text
+“Welcome, Ada!”
+12 await expect(page.getByRole('heading', { level:
+1 })).toHaveText('Welcome, Ada!', { timeout: 1500
+y;
+EXPECTED RECEIVED
+""Welcome, Ada!"" ""Welcome back,
+Ada""",resultados/frames/video_01_frame_013.png | resultados/frames/video_01_frame_014.png,evidencia_para_revisao
+video_01_fala_008,video_01,audio_e_video,28,29.6,The console logged in error.,1,SIM,"REPRO - LOGIN.SPEC.JS:6 6 / 6 eeecee
+FATEEDS- STEP 6.- LOGIN. SPEC. JS: 12
+Welcome back, Ada ""
+Tashan Expect the level-1 heading to have text
+“Welcome, Ada!”
+12 await expect(page.getByRole('heading', { level:
+1 })).toHaveText('Welcome, Ada!', { timeout: 1500
+aS
+EXPECTED RECEIVED
+""Welcome, Ada!"" ""Welcome back,
+Ada""
+Error expect(locator).toHaveText(expected) failed -
+Timeout: 150@ms
+CONSOLE ERROR
+Failed to load avatar for Ada: 404",resultados/frames/video_01_frame_015.png,evidencia_para_revisao
+video_01_fala_009,video_01,audio_e_video,30,33,Run the command on screen to see it fail.,2,SIM,"REPRO - LOGIN.SPEC.JS:6 6 / 6 eeeece
+FAILED - STEP 6 - LOGIN.SPEC.JS:12
+Welcome back, Ada ri
+wae Finnie Expect the level-1 heading to have text
+“Welcome, Ada!”
+12 await expect(page.getByRole('heading', { level:
+1 })).toHaveText('Welcome, Ada!', { timeout: 1500
++);
+EXPECTED RECEIVED
+""Welcome, Ada!"" ""Welcome back,
+Ada""
+Error expect(locator).toHaveText(expected) failed -
+Timeout: 150Qms
+CONSOLE ERROR
+Failed to load avatar for Ada: 404 | RE-RUN
+$ npx playwright test login.spec.js:6
+Trace: npx playwright show-trace trace.zip
+signs in and greets the user - login.spec.js:6",resultados/frames/video_01_frame_016.png | resultados/frames/video_01_frame_017.png,evidencia_para_revisao
