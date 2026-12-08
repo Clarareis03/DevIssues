@@ -38,13 +38,14 @@ A aplicação utiliza os **textos das issues**, principalmente título e descri�
 
 | Experiência | O que é possível explorar |
 | :--- | :--- |
+| **Início** | Apresentação do projeto, números, equipe, módulos e botões para navegação |
 | **Visão geral** | Indicadores de bugs, funcionalidades, dívida técnica, urgência e sentimentos |
 | **spaCy avançado** | Entidades de erros, versões, bibliotecas e tecnologias; comparação com Regex |
 | **Embeddings** | Busca semântica em linguagem natural, quatro clusters e projeção PCA interativa |
 | **Transformers** | Sentimento multilíngue, classificação zero-shot e comparação com a etapa inicial |
 | **Análise multimodal** | Transcrições, frames, OCR, linha do tempo, mudanças visuais e exportação de evidências |
 
-O dashboard é construído com **Streamlit e Plotly**, com navegação lateral e visualizações interativas. Os resultados pré-processados ficam disponíveis nos arquivos da pasta [`resultados/`](resultados/).
+O dashboard é construído com **Streamlit e Plotly**, com **Home de apresentação**, botões para abrir cada análise, navegação lateral, layout adaptável e visualizações interativas. A Home apresenta as desenvolvedoras **Maria Clara Reis, Ana Beatriz Sena e Ayra Souza** e oferece acesso direto ao laboratório multimodal. Os resultados pré-processados ficam disponíveis nos arquivos da pasta [`resultados/`](resultados/).
 
 ---
 
@@ -215,7 +216,7 @@ python -m src.relatorio_evidencias
 python -m streamlit run app.py --server.port 8502
 ```
 
-No dashboard, vá em **Análise multimodal → Arquivos reais do projeto**. Existe também um modo **Exemplo simulado**, claramente identificado, e opção para carregar dois JSONs pela interface.
+Na **página inicial**, selecione **Ver evidências multimodais** ou escolha **Análise multimodal** na barra lateral; depois clique em **Arquivos reais do projeto**. Existe também um modo **Exemplo simulado**, claramente identificado, e opção para carregar dois JSONs pela interface.
 
 Para **reprocessar o vídeo original**, verifique se ele está em `dados/videos/video_01.mp4`, instale os executáveis externos e consulte `python -m src.audio --help` e `src/video.py` para os parâmetros e caminhos utilizados. Os resultados em JSON já estão incluídos para inspeção sem reprocessamento.
 
