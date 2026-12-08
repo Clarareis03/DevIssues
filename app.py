@@ -84,6 +84,70 @@ box-shadow:0 8px 23px rgba(69,38,142,.18)}
 [data-testid="stMainBlockContainer"]{animation:studioFade .28s ease both}
 @keyframes studioFade{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:850px){[data-testid="stSidebar"]{min-width:unset}}
+
+/* Navigation 2.0 — buttons, active indicator and branded sidebar */
+[data-testid="stSidebar"]{
+background:
+radial-gradient(ellipse 95% 27% at 10% 0%,rgba(125,77,255,.16),transparent 72%),
+linear-gradient(175deg,#12152A 0%,#0B0E1D 100%)!important;
+border-right:1px solid rgba(172,148,255,.18)!important}
+[data-testid="stSidebar"] [role="radiogroup"]{gap:8px!important}
+[data-testid="stSidebar"] [role="radiogroup"] label{
+min-height:52px!important;display:flex!important;align-items:center!important;gap:12px!important;
+padding:12px 15px!important;border-radius:14px!important;cursor:pointer;
+box-shadow:0 2px 6px rgba(0,0,0,.05)}
+[data-testid="stSidebar"] [role="radiogroup"] label:before{
+content:"◇";font-family:'Space Grotesk',sans-serif;font-size:1.18rem;
+width:25px;height:25px;display:inline-grid;place-items:center;color:#B5A5ED;
+border-radius:8px;background:rgba(165,139,255,.08);flex-shrink:0}
+[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(1):before{content:"⌂"}
+[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(2):before{content:"▥"}
+[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(3):before{content:"✦"}
+[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(4):before{content:"⬡"}
+[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(5):before{content:"◈"}
+[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(6):before{content:"▣"}
+[data-testid="stSidebar"] [role="radiogroup"] label [data-baseweb="radio"]{display:none!important}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){
+background:linear-gradient(100deg,rgba(122,73,246,.37),rgba(103,73,203,.16))!important;
+border:1px solid rgba(189,158,255,.53)!important;
+box-shadow:inset 3px 0 0 #B39AFF,0 6px 28px rgba(115,75,220,.15)!important}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked):before{
+color:white;background:linear-gradient(135deg,#8B5CF6,#6C5CE7)}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover:not(:has(input:checked)){
+background:rgba(129,91,236,.16)!important;transform:translateX(2px)}
+/* Main content actions */
+.stMain .stButton>button,.stMain .stLinkButton>a,.stMain .stDownloadButton>button{
+border-radius:13px!important;min-height:48px!important;letter-spacing:.005em;
+border:1px solid rgba(177,154,252,.27)!important;
+background:linear-gradient(150deg,#202540,#161B32)!important;color:#EDE9FF!important;
+box-shadow:0 4px 16px rgba(4,4,15,.14);
+transition:transform .18s,border-color .18s,box-shadow .18s,background .18s!important}
+.stMain .stButton>button[kind="primary"],.stMain .stDownloadButton>button[kind="primary"]{
+background:linear-gradient(115deg,#7C3AED,#9D58F4)!important;
+border-color:rgba(192,163,255,.45)!important;color:white!important;
+box-shadow:0 7px 24px rgba(126,67,236,.23)!important}
+.stMain .stButton>button:hover,.stMain .stLinkButton>a:hover,.stMain .stDownloadButton>button:hover{
+background:linear-gradient(135deg,#2F2855,#222141)!important;border-color:#B393FF!important;
+transform:translateY(-2px);box-shadow:0 12px 26px rgba(83,48,157,.25)!important}
+.stMain .stButton>button[kind="primary"]:hover{background:linear-gradient(120deg,#8952FF,#AD70FA)!important}
+.stMain [role="radiogroup"]{gap:10px!important;flex-wrap:wrap!important}
+.stMain [role="radiogroup"] label{
+border-radius:13px!important;border:1px solid rgba(166,149,234,.27)!important;
+background:#161B2F!important;padding:12px 19px!important;
+transition:all .15s ease;cursor:pointer}
+.stMain [role="radiogroup"] label:has(input:checked){
+border-color:rgba(185,151,255,.7)!important;
+background:linear-gradient(100deg,rgba(120,76,220,.33),rgba(83,66,160,.15))!important;
+box-shadow:inset 0 0 0 1px rgba(156,118,255,.12)}
+.stMain [role="radiogroup"] label:hover{border-color:#AD91FC!important}
+.stMain [role="radiogroup"] label [data-baseweb="radio"]{display:none!important}
+.multimodal-tip{
+display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+background:rgba(27,42,57,.65);border:1px solid rgba(66,211,175,.23);
+border-radius:13px;padding:13px 17px;margin:18px 0 25px;
+color:#8DE0CB;font-size:.72rem;font-weight:800;letter-spacing:.11em}
+.multimodal-tip span{font-size:.8rem;color:#48D6AE;text-shadow:0 0 15px rgba(72,214,174,.4)}
+.multimodal-tip small{font-size:.83rem;color:#A8BFCC;font-weight:450;letter-spacing:0}
 </style>
 """, unsafe_allow_html=True)
 
