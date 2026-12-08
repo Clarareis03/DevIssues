@@ -60,61 +60,39 @@ h3{font-size:1.23rem!important;}
 .footer{color:#69738E;font-size:.74rem;padding-top:22px;text-align:center;letter-spacing:.05em;}
 @media(max-width:850px){.block-container{padding:1.4rem 1rem 3rem}.hero{padding:24px 22px}}
 
-/* DevIssues Studio · navegação de aplicação */
-[data-testid="stSidebar"]{min-width:250px}
-[data-testid="stSidebar"] [role="radiogroup"]{gap:5px;display:flex;flex-direction:column}
-[data-testid="stSidebar"] [role="radiogroup"] label{
-padding:12px 13px!important;border:1px solid transparent;border-radius:12px!important;
-background:transparent;transition:background .18s,border-color .18s,box-shadow .18s}
-[data-testid="stSidebar"] [role="radiogroup"] label:hover{background:rgba(143,101,255,.13)!important;border-color:rgba(180,150,255,.15)}
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){
-background:linear-gradient(100deg,rgba(135,80,255,.25),rgba(116,82,223,.10))!important;
-border-color:rgba(182,141,255,.34);box-shadow:inset 3px 0 0 #A78BFA}
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p{
-color:#F0E9FF!important;font-weight:700}
-[data-testid="stSidebar"] [role="radiogroup"] label [data-testid="stMarkdownContainer"] p{font-size:.9rem}
-.stButton>button,.stLinkButton>a{
-min-height:44px!important;border-radius:12px!important;
-font-weight:680!important;transition:transform .18s ease,border-color .18s,background .18s,box-shadow .18s;
-font-family:'DM Sans',sans-serif!important}
-.stButton>button:hover,.stLinkButton>a:hover{
-transform:translateY(-2px);border-color:rgba(190,157,255,.62)!important;
-box-shadow:0 8px 23px rgba(69,38,142,.18)}
-.stButton>button:focus-visible,.stLinkButton>a:focus-visible{outline:2px solid #C4AAFF;outline-offset:3px}
-[data-testid="stMainBlockContainer"]{animation:studioFade .28s ease both}
-@keyframes studioFade{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:850px){[data-testid="stSidebar"]{min-width:unset}}
-
-/* Navigation 2.0 — buttons, active indicator and branded sidebar */
+/* DevIssues Studio — sidebar de botões nativos, sem marcadores de radio */
 [data-testid="stSidebar"]{
-background:
-radial-gradient(ellipse 95% 27% at 10% 0%,rgba(125,77,255,.16),transparent 72%),
-linear-gradient(175deg,#12152A 0%,#0B0E1D 100%)!important;
-border-right:1px solid rgba(172,148,255,.18)!important}
-[data-testid="stSidebar"] [role="radiogroup"]{gap:8px!important}
-[data-testid="stSidebar"] [role="radiogroup"] label{
-min-height:52px!important;display:flex!important;align-items:center!important;gap:12px!important;
-padding:12px 15px!important;border-radius:14px!important;cursor:pointer;
-box-shadow:0 2px 6px rgba(0,0,0,.05)}
-[data-testid="stSidebar"] [role="radiogroup"] label:before{
-content:"◇";font-family:'Space Grotesk',sans-serif;font-size:1.18rem;
-width:25px;height:25px;display:inline-grid;place-items:center;color:#B5A5ED;
-border-radius:8px;background:rgba(165,139,255,.08);flex-shrink:0}
-[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(1):before{content:"⌂"}
-[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(2):before{content:"▥"}
-[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(3):before{content:"✦"}
-[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(4):before{content:"⬡"}
-[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(5):before{content:"◈"}
-[data-testid="stSidebar"] [role="radiogroup"] label:nth-child(6):before{content:"▣"}
-[data-testid="stSidebar"] [role="radiogroup"] label [data-baseweb="radio"]{display:none!important}
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){
-background:linear-gradient(100deg,rgba(122,73,246,.37),rgba(103,73,203,.16))!important;
-border:1px solid rgba(189,158,255,.53)!important;
-box-shadow:inset 3px 0 0 #B39AFF,0 6px 28px rgba(115,75,220,.15)!important}
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked):before{
-color:white;background:linear-gradient(135deg,#8B5CF6,#6C5CE7)}
-[data-testid="stSidebar"] [role="radiogroup"] label:hover:not(:has(input:checked)){
-background:rgba(129,91,236,.16)!important;transform:translateX(2px)}
+  background:radial-gradient(ellipse 95% 27% at 10% 0%,rgba(125,77,255,.16),transparent 72%),
+  linear-gradient(175deg,#12152A 0%,#0B0E1D 100%)!important;
+  border-right:1px solid rgba(172,148,255,.18)!important;
+}
+[data-testid="stSidebar"] .stButton button{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-height:52px!important;text-align:left!important;
+  padding:12px 16px!important;border-radius:13px!important;
+  background:transparent!important;color:#ADB7D2!important;
+  border:1px solid transparent!important;box-shadow:none!important;
+  font-size:.94rem!important;font-weight:550!important;letter-spacing:0!important;
+  transition:background .18s,border-color .18s,transform .18s!important;
+}
+[data-testid="stSidebar"] .stButton button:hover{
+  background:rgba(136,91,235,.15)!important;
+  border-color:rgba(179,152,250,.22)!important;
+  color:#F3EEFF!important;transform:translateX(2px);
+}
+[data-testid="stSidebar"] .stButton button[kind="primary"]{
+  background:linear-gradient(100deg,rgba(122,73,246,.38),rgba(103,73,203,.15))!important;
+  color:#FAF7FF!important;font-weight:720!important;
+  border:1px solid rgba(189,158,255,.5)!important;
+  box-shadow:inset 3px 0 0 #B39AFF,0 7px 22px rgba(94,61,174,.13)!important;
+}
+[data-testid="stSidebar"] .stButton button[kind="primary"]:hover{
+  background:linear-gradient(100deg,rgba(136,86,255,.48),rgba(109,78,216,.22))!important;
+}
+[data-testid="stSidebar"] .stButton button:focus-visible{
+  outline:2px solid #B39AFF!important;outline-offset:2px!important;
+}
+@media(max-width:850px){[data-testid="stSidebar"]{min-width:unset}}
 /* Main content actions */
 .stMain .stButton>button,.stMain .stLinkButton>a,.stMain .stDownloadButton>button{
 border-radius:13px!important;min-height:48px!important;letter-spacing:.005em;
@@ -220,15 +198,42 @@ transformers = ler_csv("transformers_resultados.csv")
 comparacao = ler_csv("transformers_vs_etapa1.csv")
 avaliacao = ler_csv("avaliacao_transformers.csv")
 
+PAGINAS = [
+    ("Início", "⌂", "nav_inicio"),
+    ("Visão geral", "▥", "nav_visao"),
+    ("spaCy avançado", "✦", "nav_spacy"),
+    ("Embeddings", "⬡", "nav_embeddings"),
+    ("Transformers", "◈", "nav_transformers"),
+    ("Análise multimodal", "▣", "nav_multimodal"),
+]
+
+if st.session_state.get("nav_page") not in [p[0] for p in PAGINAS]:
+    st.session_state["nav_page"] = "Início"
+
+
+def navegar(destino):
+    st.session_state["nav_page"] = destino
+
+
 with st.sidebar:
     st.markdown("<div style='font-family:Space Grotesk;font-weight:700;font-size:1.55rem;padding:18px 0 5px'>✦ DevIssues</div>", unsafe_allow_html=True)
     st.caption("INTELLIGENCE STUDIO")
     st.write("")
-    pagina = st.radio("EXPLORAR", ["Início", "Visão geral", "spaCy avançado", "Embeddings", "Transformers", "Análise multimodal"], label_visibility="visible", key="nav_page")
+    st.markdown('<div class="eyebrow">EXPLORAR</div>', unsafe_allow_html=True)
+    for nome, icone, chave in PAGINAS:
+        st.button(
+            f"{icone}    {nome}",
+            key=chave,
+            type="primary" if st.session_state["nav_page"] == nome else "secondary",
+            on_click=navegar,
+            args=(nome,),
+            use_container_width=True,
+        )
     st.divider()
     st.markdown('<div class="eyebrow">DATASET</div>', unsafe_allow_html=True)
     st.markdown(f"<div style='font-family:Space Grotesk;font-size:2rem;font-weight:700'>{len(principal) if principal is not None else '—'}</div><div style='color:#9EA8C3;font-size:.82rem'>issues analisadas</div>", unsafe_allow_html=True)
     st.write("")
+    pagina = st.session_state["nav_page"]
     etiqueta = "3 ETAPAS · UMA PLATAFORMA" if pagina == "Início" else ("ETAPA 03 · MULTIMODAL" if pagina == "Análise multimodal" else "ETAPAS 01–02 · NLP")
     st.markdown(f'<span class="tag">{etiqueta}</span>', unsafe_allow_html=True)
 
