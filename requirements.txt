@@ -12,3 +12,5 @@ transformers
 torch
 sentencepiece
 openai-whisper
+opencv-python
+pytesseract
