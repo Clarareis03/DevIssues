@@ -216,7 +216,7 @@ python -m src.relatorio_evidencias
 python -m streamlit run app.py --server.port 8502
 ```
 
-Na **página inicial**, selecione **Ver evidências multimodais** ou escolha **Análise multimodal** na barra lateral; depois clique em **Arquivos reais do projeto**. Existe também um modo **Exemplo simulado**, claramente identificado, e opção para carregar dois JSONs pela interface.
+Na **página inicial**, selecione **Ver evidências multimodais** ou escolha **Análise multimodal** na barra lateral; depois clique em **Arquivos reais do projeto**. A página utiliza **Arquivos reais do projeto** como opção padrão; também permite **importar dois JSONs** pela interface. Os arquivos de exemplo permanecem em `exemplos/etapa3/` para testes de desenvolvimento, sem aparecer como opção principal no dashboard.
 
 Para **reprocessar o vídeo original**, verifique se ele está em `dados/videos/video_01.mp4`, instale os executáveis externos e consulte `python -m src.audio --help` e `src/video.py` para os parâmetros e caminhos utilizados. Os resultados em JSON já estão incluídos para inspeção sem reprocessamento.
 
