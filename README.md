@@ -12,11 +12,11 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-6C5CE7?style=for-the-badge&logo=streamlit&logoColor=white)
 ![spaCy](https://img.shields.io/badge/spaCy-NLP-09A3D5?style=for-the-badge)
 ![Transformers](https://img.shields.io/badge/Transformers-IA-8B5CF6?style=for-the-badge)
-![Status](https://img.shields.io/badge/2ª_etapa-Integrada-20BFA9?style=for-the-badge)
+![Status](https://img.shields.io/badge/3ª_etapa-Integrada-20BFA9?style=for-the-badge)
 
 <br>
 
-**280 issues analisadas** · **4 repositórios** · **2 idiomas** · **3 trilhas de IA**
+**280 issues analisadas** · **4 repositórios** · **3 etapas** · **17 testes aprovados**
 
 [Explorar o projeto](#-sobre-o-projeto) · [Resultados](#-resultados) · [Executar](#-como-executar) · [Diários de bordo](#-diários-de-bordo)
 
@@ -28,7 +28,7 @@
 
 O **DevIssues** investiga como desenvolvedores descrevem problemas, solicitações de funcionalidades, dívida técnica e urgência nas *issues* de projetos de código aberto no GitHub.
 
-Na primeira etapa, o projeto combinou **GitHub REST API, expressões regulares e spaCy** para coletar, processar e categorizar os relatos. Na segunda etapa, ampliou a análise com **pipelines linguísticos avançados, embeddings semânticos, clusterização e Transformers**.
+Na primeira etapa, o projeto combinou **GitHub REST API, expressões regulares e spaCy** para coletar, processar e categorizar os relatos. Na segunda, ampliou a análise com **pipelines linguísticos avançados, embeddings semânticos, clusterização e Transformers**. Na terceira, incorporou **análise de áudio e vídeo**, reunindo transcrição, OCR e sincronização temporal em registros multimodais de evidência.
 
 > **Pergunta norteadora:** quais padrões linguísticos e semânticos podem ser identificados em relatos de problemas de software e como diferentes abordagens de NLP se comparam na análise dessas issues?
 
@@ -42,6 +42,7 @@ A aplicação utiliza os **textos das issues**, principalmente título e descri�
 | **spaCy avançado** | Entidades de erros, versões, bibliotecas e tecnologias; comparação com Regex |
 | **Embeddings** | Busca semântica em linguagem natural, quatro clusters e projeção PCA interativa |
 | **Transformers** | Sentimento multilíngue, classificação zero-shot e comparação com a etapa inicial |
+| **Análise multimodal** | Transcrições, frames, OCR, linha do tempo, mudanças visuais e exportação de evidências |
 
 O dashboard é construído com **Streamlit e Plotly**, com navegação lateral e visualizações interativas. Os resultados pré-processados ficam disponíveis nos arquivos da pasta [`resultados/`](resultados/).
 
@@ -129,6 +130,104 @@ As previsões são comparadas com as da etapa inicial. O código também inclui 
   <img src="resultados/sentimento_etapa1_vs_transformer.png" alt="Comparação da distribuição de sentimentos entre a etapa 1 e Transformers" width="76%" />
   <br><sub>Comparação de classificações automáticas; concordância entre métodos não equivale a acurácia.</sub>
 </div>
+
+---
+
+## ◈ Terceira etapa · Análise multimodal de evidências
+
+**Tema:** *DevIssues — Análise Multimodal de Evidências de Problemas em Software*.
+
+A terceira etapa expande o DevIssues para **gravações de tela de testes de software**. O fluxo é independente do corpus das 280 issues: ele utiliza um vídeo de demonstração e relaciona informações de áudio e imagem por timestamps.
+
+```mermaid
+flowchart LR
+    V[Vídeo de teste MP4] --> A[Áudio · FFmpeg e Whisper]
+    V --> B[Vídeo · OpenCV e Tesseract OCR]
+    A --> C[Transcrição com tempos · JSON]
+    B --> D[Frames + OCR · JSON]
+    C --> E[Integração temporal · Python]
+    D --> E
+    E --> F[13 evidências · JSON e CSV]
+    F --> G[Dashboard Streamlit]
+    classDef destaque fill:#6C5CE7,color:#fff,stroke:#A29BFE;
+    class V,E,G destaque;
+```
+
+### 🎙️ Áudio — Ayra Souza
+
+O módulo [`src/audio.py`](src/audio.py) utiliza **FFmpeg** para extrair a faixa de áudio e **Whisper** para transcrever segmentos, registrando `inicio`, `fim` e `texto` em [`resultados/transcricao_audio.json`](resultados/transcricao_audio.json). O vídeo analisado tem **33,567 s** e originou **9 segmentos**.
+
+### 🎞️ Vídeo — Ana Beatriz Sena
+
+O módulo [`src/video.py`](src/video.py) extrai quadros com **OpenCV**, reconhece caracteres na tela por **Tesseract OCR** e calcula diferenças visuais entre quadros. Foram produzidos **17 frames** em intervalos de **2 s**, armazenados em `resultados/frames/`, além de [`evidencias_video.json`](resultados/evidencias_video.json) e [`mudancas_visuais.json`](resultados/mudancas_visuais.json).
+
+### ✨ Integração e visualização — Maria Clara Reis
+
+O módulo [`src/integracao_multimodal.py`](src/integracao_multimodal.py) valida os dois JSONs e relaciona segmentos de fala a frames ocorridos dentro do intervalo ou próximos dele, respeitando tolerância configurável de **2 segundos**. Frames sem fala associada são preservados. O módulo [`src/relatorio_evidencias.py`](src/relatorio_evidencias.py) gera relatórios, e [`src/interface_multimodal.py`](src/interface_multimodal.py) apresenta linha do tempo, frames, transcrições, OCR e downloads na quinta página do dashboard.
+
+| Indicador do `video_01` | Valor |
+| :--- | ---: |
+| Duração | **33,567 s** |
+| Segmentos transcritos | **9** |
+| Frames extraídos | **17** |
+| Registros integrados | **13** |
+| Evidências de áudio + vídeo | **9** |
+| Evidências apenas visuais | **4** |
+| Evidências apenas sonoras | **0** |
+
+**Exemplo técnico:** o áudio entre **22,8 e 27,7 s** descreve a falha na sexta etapa de um teste de login; os frames de **24 e 26 s** trazem informações textuais de falha extraídas por OCR. O sistema **reúne evidências**, mas não confirma automaticamente a existência ou a causa de um bug.
+
+**Saídas reais:** [`evidencias_integradas.json`](resultados/evidencias_integradas.json), [`relatorio_evidencias.csv`](resultados/relatorio_evidencias.csv) e [`resumo_evidencias.json`](resultados/resumo_evidencias.json).
+
+### Validação
+
+Em **08/12/2026**, a execução local `python -m unittest discover -s tests -v` registrou **17 testes aprovados em 2,918 segundos**:
+
+- **4/4** testes de áudio;
+- **5/5** testes de vídeo;
+- **8/8** testes de integração.
+
+Esse resultado confirma os cenários cobertos pelos testes; **não equivale a medir a precisão de reconhecimento de voz, OCR ou detecção de defeitos**.
+
+### Como reproduzir a terceira etapa
+
+Além do `pip install -r requirements.txt`, instale os seguintes **programas externos**:
+
+| Programa | Função | Verificar instalação |
+| :--- | :--- | :--- |
+| **FFmpeg** | Extrair/converter áudio do MP4 | `ffmpeg -version` |
+| **Tesseract OCR** | Reconhecer texto nos frames | `tesseract --version` |
+
+No Windows, o FFmpeg pode ser instalado com:
+
+```powershell
+winget install --id Gyan.FFmpeg -e
+```
+
+Para o Tesseract, instale uma distribuição compatível com seu sistema e configure o `PATH` (ou o caminho do executável no `pytesseract`). **`pytesseract` no requirements é apenas a biblioteca Python**, não o programa OCR. Reinicie o terminal depois de alterar o `PATH`.
+
+**Validar e gerar os relatórios com os JSONs reais:**
+
+```powershell
+python -m unittest discover -s tests -v
+python -m src.integracao_multimodal
+python -m src.relatorio_evidencias
+python -m streamlit run app.py --server.port 8502
+```
+
+No dashboard, vá em **Análise multimodal → Arquivos reais do projeto**. Existe também um modo **Exemplo simulado**, claramente identificado, e opção para carregar dois JSONs pela interface.
+
+Para **reprocessar o vídeo original**, verifique se ele está em `dados/videos/video_01.mp4`, instale os executáveis externos e consulte `python -m src.audio --help` e `src/video.py` para os parâmetros e caminhos utilizados. Os resultados em JSON já estão incluídos para inspeção sem reprocessamento.
+
+### Contrato de dados e limitações
+
+- Ambos os JSONs usam o mesmo `video_id` e `duracao_segundos` (tolerância de diferença de duração de **0,1 s**).
+- Áudio: `segmentos` com `inicio`, `fim` e `texto`; vídeo: `frames` com `tempo`, `imagem`, `texto_ocr`.
+- Timestamps em segundos desde o início da gravação; imagens com caminhos relativos ao repositório.
+- OCR e transcrição podem conter erros; o experimento utiliza apenas um vídeo e não possui gabarito manual de acurácia.
+- Mudanças visuais expressam diferença entre quadros, **não gravidade de um defeito**.
+
+**Diários:** [Áudio](docs/diariodebordo_audio.md) · [Vídeo](docs/diariodebordo_video.md) · [Integração e testes](docs/diariodebordo_integracao_multimodal.md).
 
 ---
 
@@ -278,8 +377,15 @@ DevIssues/
 │   ├── pipeline_spacy.py      # Trilha A
 │   ├── embeddings.py          # Trilha B
 │   ├── transformers_sent.py   # Trilha C
-│   └── integracao_etapa2.py   # Leitura dos resultados no dashboard
-├── resultados/                # CSVs, gráficos e vetores gerados
+│   ├── integracao_etapa2.py   # Leitura dos resultados da etapa 2
+│   ├── audio.py               # Etapa 3: FFmpeg + Whisper
+│   ├── video.py               # Etapa 3: OpenCV + OCR
+│   ├── integracao_multimodal.py  # Associação por timestamps
+│   ├── relatorio_evidencias.py   # CSV e resumo JSON
+│   └── interface_multimodal.py   # Quinta página Streamlit
+├── dados/videos/              # Vídeo original, se presente localmente
+├── resultados/                # CSVs, gráficos, vetores e evidências
+├── tests/                     # Testes de áudio, vídeo e integração
 └── docs/                      # Planejamento e diários de bordo
 ```
 
@@ -287,13 +393,13 @@ DevIssues/
 
 ## ◈ Equipe
 
-| Integrante | Etapa inicial | Segunda etapa |
-| :--- | :--- | :--- |
-| **Ayra Souza** | Coleta via API do GitHub | Pipeline spaCy avançado (Trilha A) |
-| **Ana Beatriz Sena** | Expressões regulares e spaCy | Embeddings e clusterização (Trilha B) |
-| **Maria Clara Reis** | Análise, interface e dashboard | Integração, visualização e dashboard da etapa 2 |
+| Integrante | Etapa inicial | Segunda etapa | Terceira etapa |
+| :--- | :--- | :--- | :--- |
+| **Ayra Souza** | Coleta via API do GitHub | Pipeline spaCy avançado (Trilha A) | Extração e transcrição de áudio |
+| **Ana Beatriz Sena** | Expressões regulares e spaCy | Embeddings e clusterização (Trilha B) | Extração de frames, OCR e mudanças visuais |
+| **Maria Clara Reis** | Análise, interface e dashboard | Transformers, integração e dashboard da etapa 2 | Integração temporal, relatórios, testes e dashboard multimodal |
 
-O módulo de Transformers (Trilha C) integra o trabalho de comparação e avaliação da segunda etapa; a divisão individual dessa implementação não é especificada aqui.
+O módulo de Transformers (Trilha C) foi desenvolvido por Maria Clara Reis, incluindo análise de sentimento multilíngue e classificação zero-shot.
 
 ## ◈ Diários de bordo
 
@@ -311,7 +417,13 @@ Registros de desenvolvimento, problemas encontrados, decisões técnicas e solu�
 - [Embeddings — Ana Beatriz](docs/diaridodebordo_embeddings.md)
 - [Integração e dashboard — Maria Clara](docs/diariodebordo_dashboard_etapa2.md)
 
-> O último link requer que `docs/diariodebordo_dashboard_etapa2.md` também seja enviado ao repositório.
+> Caso algum link de diário das etapas anteriores não esteja disponível, consulte a pasta `docs/` para os registros publicados.
+
+**Etapa 3**
+
+- [Áudio — Ayra](docs/diariodebordo_audio.md)
+- [Vídeo e OCR — Ana Beatriz](docs/diariodebordo_video.md)
+- [Integração multimodal — Maria Clara](docs/diariodebordo_integracao_multimodal.md)
 
 ---
 
@@ -331,7 +443,7 @@ Registros de desenvolvimento, problemas encontrados, decisões técnicas e solu�
 
 ### ✦ DevIssues
 
-**Entender o que as issues dizem. Descobrir como elas se conectam.**
+**Entender o que as issues dizem. Descobrir como elas se conectam. Relacionar o que o software mostra e o que o usuário relata.**
 
 <sub>Projeto acadêmico de análise de dados não estruturados · Python · NLP · Inteligência Artificial</sub>
 

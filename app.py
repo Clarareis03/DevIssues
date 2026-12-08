@@ -140,7 +140,8 @@ with st.sidebar:
     st.markdown('<div class="eyebrow">DATASET</div>', unsafe_allow_html=True)
     st.markdown(f"<div style='font-family:Space Grotesk;font-size:2rem;font-weight:700'>{len(principal) if principal is not None else '—'}</div><div style='color:#9EA8C3;font-size:.82rem'>issues analisadas</div>", unsafe_allow_html=True)
     st.write("")
-    st.markdown('<span class="tag">ETAPA 02 · NLP AVANÇADO</span>', unsafe_allow_html=True)
+    etiqueta = "ETAPA 03 · MULTIMODAL" if pagina == "Análise multimodal" else "ETAPAS 01–02 · NLP"
+    st.markdown(f'<span class="tag">{etiqueta}</span>', unsafe_allow_html=True)
 
 subtitulos = {
     "Visão geral": ("Inteligência em cada issue.", "Da linguagem natural aos padrões que revelam como projetos open source evoluem."),
